@@ -8,6 +8,7 @@ export function ScoringView({ state }: { state: GameState }) {
   const best = Math.max(...scores.map((s) => s.total));
   const solo = state.config.variant === 'solo';
 
+  // Every sheet has the same categories in the same order (engine guarantees it).
   const labels = scores[0]?.categories.map((c) => c.label) ?? [];
 
   return (

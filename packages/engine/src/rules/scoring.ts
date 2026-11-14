@@ -11,8 +11,9 @@ function bracket(brackets: readonly { min: number; pts: number }[], count: numbe
 export function scorePlayer(state: GameState, player: PlayerState): ScoreSheet {
   const farm = player.farm;
   const categories: ScoreSheet['categories'] = [];
+  // `|| 0` turns -0 (e.g. 0 begging cards × -3) into 0.
   const add = (label: string, points: number, detail?: string) =>
-    categories.push({ label, points, detail });
+    categories.push({ label, points: points || 0, detail });
 
   const fieldCount = Object.keys(farm.fields).length;
   add('Fields', bracket(SCORING_BRACKETS.fields, fieldCount), `${fieldCount}`);
@@ -50,11 +51,9 @@ export function scorePlayer(state: GameState, player: PlayerState): ScoreSheet {
       : farm.roomMaterial === 'stone'
         ? SCORING_FLAT.stoneRoom
         : SCORING_FLAT.woodRoom;
-  add(
-    farm.roomMaterial === 'wood' ? 'Wooden hut' : farm.roomMaterial === 'clay' ? 'Clay hut' : 'Stone house',
-    farm.rooms.length * roomPts,
-    `${farm.rooms.length} rooms`,
-  );
+  // Fixed label so every player's house lands in the same score-table row;
+  // the material goes in the detail.
+  add('House', farm.rooms.length * roomPts, `${farm.rooms.length} ${farm.roomMaterial} rooms`);
 
   const family = player.adults + player.newborns;
   add('Family members', family * SCORING_FLAT.familyMember, `${family}`);
@@ -76,10 +75,10 @@ export function scorePlayer(state: GameState, player: PlayerState): ScoreSheet {
     }
   }
   add('Improvements', improvementPts);
-  if (bonusPts) add('Improvement bonus', bonusPts);
-
-  if (player.beggingCards > 0)
-    add('Begging cards', player.beggingCards * RULES.beggingPenalty, `${player.beggingCards}`);
+  // Always emitted (even at 0) so every player's sheet has the same categories
+  // in the same order — the score table builds its rows from one sheet.
+  add('Improvement bonus', bonusPts);
+  add('Begging cards', player.beggingCards * RULES.beggingPenalty, `${player.beggingCards}`);
 
   return {
     player: player.id,

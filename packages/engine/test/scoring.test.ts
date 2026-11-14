@@ -19,7 +19,7 @@ describe('scoring', () => {
     expect(catPoints(sheet, 'Wild boar')).toBe(-1);
     expect(catPoints(sheet, 'Cattle')).toBe(-1);
     expect(catPoints(sheet, 'Unused spaces')).toBe(-13); // 15 - 2 rooms
-    expect(catPoints(sheet, 'Wooden hut')).toBe(0);
+    expect(catPoints(sheet, 'House')).toBe(0);
     expect(catPoints(sheet, 'Family members')).toBe(6);
     expect(sheet.total).toBe(-1 * 7 - 13 + 6);
   });
@@ -65,9 +65,49 @@ describe('scoring', () => {
     applyEdges(p.farm, rectEdges(0, 4, 0, 4)); // fence one stable
     recomputePastures(p.farm);
     const sheet = scorePlayer(s, p);
-    expect(catPoints(sheet, 'Stone house')).toBe(6);
+    expect(catPoints(sheet, 'House')).toBe(6);
     expect(catPoints(sheet, 'Fenced stables')).toBe(1);
     expect(catPoints(sheet, 'Pastures')).toBe(1);
+  });
+
+  it('scores clay rooms at 1 point each', () => {
+    const s = game();
+    const p = s.players[0]!;
+    p.farm.roomMaterial = 'clay';
+    p.farm.rooms.push('0,0', '1,1'); // 4 rooms
+    const sheet = scorePlayer(s, p);
+    expect(catPoints(sheet, 'House')).toBe(4);
+    expect(sheet.categories.find((c) => c.label === 'House')?.detail).toBe('4 clay rooms');
+  });
+
+  it('puts mixed house materials in one shared row in a 4-player game', () => {
+    const s = game({ playerCount: 4, playerNames: ['A', 'B', 'C', 'D'] });
+    const [wood, clay, stone, stone2] = s.players;
+    clay!.farm.roomMaterial = 'clay';
+    stone!.farm.roomMaterial = 'stone';
+    stone2!.farm.roomMaterial = 'stone';
+    stone2!.farm.rooms.push('0,0');
+    const sheets = s.players.map((p) => scorePlayer(s, p));
+    // Every player has exactly one 'House' category, so the score table shows each one.
+    for (const sheet of sheets) {
+      expect(sheet.categories.filter((c) => c.label === 'House')).toHaveLength(1);
+    }
+    expect(sheets.map((sh) => catPoints(sh, 'House'))).toEqual([0, 2, 4, 6]);
+    expect(wood!.farm.roomMaterial).toBe('wood');
+  });
+
+  it('gives every player identical category labels, even when only some earn bonuses or beg', () => {
+    const s = game({ playerCount: 4, playerNames: ['A', 'B', 'C', 'D'] });
+    // Player A has neither an improvement bonus nor begging cards.
+    s.players[1]!.improvements = ['joinery'];
+    s.players[1]!.resources.wood = 5; // joinery bonus
+    s.players[3]!.beggingCards = 1;
+    const sheets = s.players.map((p) => scorePlayer(s, p));
+    const labelLists = sheets.map((sh) => sh.categories.map((c) => c.label));
+    for (const labels of labelLists) expect(labels).toEqual(labelLists[0]);
+    expect(labelLists[0]!.slice(-3)).toEqual(['Improvements', 'Improvement bonus', 'Begging cards']);
+    expect(sheets.map((sh) => catPoints(sh, 'Improvement bonus'))).toEqual([0, 2, 0, 0]);
+    expect(sheets.map((sh) => catPoints(sh, 'Begging cards'))).toEqual([0, 0, 0, -3]);
   });
 
   it('scores improvements, workshop bonuses and begging', () => {
