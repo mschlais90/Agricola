@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fcd34d"/>
+      <stop offset="1" stop-color="#fef3c7"/>
+    </linearGradient>
+    <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a16207"/>
+      <stop offset="1" stop-color="#78350f"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky + sun -->
+  <rect width="512" height="512" fill="url(#sky)"/>
+  <circle cx="372" cy="148" r="44" fill="#f59e0b"/>
+  <circle cx="372" cy="148" r="58" fill="#f59e0b" opacity="0.25"/>
+
+  <!-- Rolling hills -->
+  <path d="M0 300 C 90 250, 170 262, 256 284 S 420 250, 512 276 V512 H0Z" fill="#84cc16"/>
+  <path d="M0 330 C 120 300, 220 318, 300 326 S 450 306, 512 318 V512 H0Z" fill="#65a30d"/>
+
+  <!-- Plowed field with furrows -->
+  <path d="M0 388 C 150 372, 360 372, 512 386 V512 H0Z" fill="url(#soil)"/>
+  <g stroke="#451a03" stroke-width="6" stroke-linecap="round" opacity="0.55" fill="none">
+    <path d="M256 384 L256 512"/>
+    <path d="M200 385 L150 512"/>
+    <path d="M312 385 L362 512"/>
+    <path d="M146 387 L46 512"/>
+    <path d="M366 387 L466 512"/>
+    <path d="M92 390 L-50 512"/>
+    <path d="M420 390 L562 512"/>
+  </g>
+  <!-- Grain sprouts on the field -->
+  <g fill="#fbbf24">
+    <ellipse cx="190" cy="430" rx="6" ry="13"/>
+    <ellipse cx="322" cy="430" rx="6" ry="13"/>
+    <ellipse cx="160" cy="472" rx="7" ry="15"/>
+    <ellipse cx="352" cy="472" rx="7" ry="15"/>
+    <ellipse cx="256" cy="452" rx="6" ry="14"/>
+  </g>
+
+  <!-- Wooden house -->
+  <g>
+    <rect x="186" y="248" width="140" height="92" fill="#b45309"/>
+    <g stroke="#92400e" stroke-width="4">
+      <line x1="186" y1="271" x2="326" y2="271"/>
+      <line x1="186" y1="294" x2="326" y2="294"/>
+      <line x1="186" y1="317" x2="326" y2="317"/>
+    </g>
+    <rect x="240" y="286" width="32" height="54" rx="3" fill="#451a03"/>
+    <rect x="202" y="266" width="26" height="24" fill="#fde68a" stroke="#451a03" stroke-width="4"/>
+    <rect x="284" y="266" width="26" height="24" fill="#fde68a" stroke="#451a03" stroke-width="4"/>
+    <!-- Thatched roof -->
+    <path d="M168 256 L256 178 L344 256 Z" fill="#d97706" stroke="#92400e" stroke-width="6" stroke-linejoin="round"/>
+    <g stroke="#b45309" stroke-width="3" stroke-linecap="round">
+      <line x1="210" y1="240" x2="226" y2="222"/>
+      <line x1="240" y1="244" x2="250" y2="214"/>
+      <line x1="272" y1="244" x2="262" y2="214"/>
+      <line x1="302" y1="240" x2="286" y2="222"/>
+    </g>
+  </g>
+
+  <!-- Sheep -->
+  <g transform="translate(4 -16)">
+    <g fill="#ffffff" stroke="#57534e" stroke-width="3">
+      <circle cx="116" cy="340" r="18"/>
+      <circle cx="140" cy="332" r="20"/>
+      <circle cx="162" cy="342" r="17"/>
+      <circle cx="138" cy="352" r="18"/>
+    </g>
+    <g fill="#ffffff">
+      <circle cx="116" cy="340" r="15"/>
+      <circle cx="140" cy="332" r="17"/>
+      <circle cx="162" cy="342" r="14"/>
+      <circle cx="138" cy="352" r="15"/>
+      <circle cx="139" cy="342" r="16"/>
+    </g>
+    <rect x="120" y="360" width="7" height="16" rx="3" fill="#292524"/>
+    <rect x="150" y="360" width="7" height="16" rx="3" fill="#292524"/>
+    <ellipse cx="102" cy="334" rx="11" ry="13" fill="#292524"/>
+  </g>
+
+  <!-- Fence -->
+  <g fill="#fde68a" stroke="#92400e" stroke-width="4" stroke-linejoin="round">
+    <rect x="-10" y="364" width="190" height="10" rx="3"/>
+    <rect x="-10" y="388" width="190" height="10" rx="3"/>
+    <rect x="332" y="364" width="190" height="10" rx="3"/>
+    <rect x="332" y="388" width="190" height="10" rx="3"/>
+    <path d="M28 412 V354 L38 344 L48 354 V412 Z"/>
+    <path d="M96 412 V354 L106 344 L116 354 V412 Z"/>
+    <path d="M164 412 V354 L174 344 L184 354 V412 Z"/>
+    <path d="M328 412 V354 L338 344 L348 354 V412 Z"/>
+    <path d="M396 412 V354 L406 344 L416 354 V412 Z"/>
+    <path d="M464 412 V354 L474 344 L484 354 V412 Z"/>
+  </g>
+</svg>
